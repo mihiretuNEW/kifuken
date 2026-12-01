@@ -253,6 +253,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const edgeColor = theme === 'light' ? '#F2F2F7' : '#000000';
+    document.documentElement.style.backgroundColor = edgeColor;
+    document.body.style.backgroundColor = edgeColor;
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', edgeColor);
+    }
+  }, [theme]);
+
+  useEffect(() => {
     // Request notification permission on first user interaction for native push overlay
     const handleFirstGesture = () => {
       requestNotificationPermission();
@@ -650,7 +660,7 @@ export default function App() {
   };
 
   return (
-    <div className={`flex flex-col h-screen relative select-none overflow-hidden transition-colors duration-300 ${theme === 'light' ? 'bg-[#F2F2F7] text-black' : 'bg-black text-white'}`}>
+    <div className={`flex flex-col h-[100dvh] relative select-none overflow-hidden transition-colors duration-300 ${theme === 'light' ? 'bg-[#F2F2F7] text-black' : 'bg-black text-white'}`}>
       {/* Pull-down Notification Shade (In-app overlay) */}
       <AnimatePresence>
         {isShadeOpen && (
@@ -1105,11 +1115,7 @@ export default function App() {
                       </div>
                     </div>
                   ) : (
-                    <div className="h-6 flex items-center justify-center">
-                      <span className={`text-[12px] tracking-wide ${theme === 'light' ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                        HiOS Phone
-                      </span>
-                    </div>
+                    <div className="h-6" />
                   )}
                 </div>
 

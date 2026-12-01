@@ -6,8 +6,10 @@
 }
 
 @layer base {
+  html,
   body {
-    @apply bg-black text-white antialiased overflow-hidden;
+    @apply bg-black text-white antialiased overflow-hidden h-full;
+    background-color: #000000;
     font-family: var(--font-sans);
   }
 }
